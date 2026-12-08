@@ -13,7 +13,7 @@ in `tmux.conf` — there is no separate theme file, because he does not have one
 | Change | Why |
 |---|---|
 | `@plugin 'christoomey/vim-tmux-navigator'` | the one plugin we have that he does not |
-| `@sessionx-custom-paths` → `~/dotfiles` | his value is a macOS path |
+| `@sessionx-custom-paths` → `/home/opx/dotfiles` | sessionx expects absolute paths here; it does not expand `~` in this option |
 | `run '~/.config/tmux/plugins/tpm/tpm'` | **fatal otherwise** — his `~/.tmux/plugins/…` does not exist here, and TPM would load nothing |
 | `set -g mouse on` | not his; restored because this setup had it before the swap |
 | tmux-thumbs block (`@thumbs-*`) | not his; on `prefix + g`, and pushes picks to the Wayland clipboard via `wl-copy` |
@@ -40,8 +40,16 @@ actually outside.
 Three lines in his `tmux.reset.conf` could never fire, because a later line in the
 same file rebound the same key: `bind * list-clients` (lost to
 `setw synchronize-panes`), `bind l refresh-client` (lost to `select-pane -R`), and a
-second identical `bind R source-file`. `prefix + |` also kept no cwd, unlike `s`
-and `v`; it does now.
+second identical `bind R source-file`. `prefix + |`, `s`, and `v` all preserve the
+current pane's working directory.
+
+The pane border colors are set after TPM starts because the Catppuccin fork applies
+its own pane border styles while loading. This keeps the configured magenta active
+border and bright-black inactive border in effect.
+
+SessionX runs in a tmux popup. Its popup background and border are set after TPM
+to use the terminal background, independently of fzf's list colors. This avoids
+the gray popup background used by newer tmux defaults.
 
 ## Layout
 
@@ -79,8 +87,8 @@ These are his bindings, and they differ from stock tmux. Worth reading once.
 - **`prefix + g` runs thumbs.** tmux-thumbs claims `prefix + Space` by default,
   which is tmux's own `next-layout`; `@thumbs-key g` moves it off. Space still
   cycles layouts, and `M-1..M-7` still pick them directly.
-- **`prefix + P`** is floax's menu, not `pane-border-status` — floax overrides the
-  binding in his reset file.
+- **`prefix + P`** is floax's menu, not `pane-border-status` — floax rebinds it when
+  TPM loads plugins.
 - `mouse on` is set — it is **not** in his config, added back because this setup
   had it before the swap.
 - There is no `~/.tmux.local.conf` per-host hook, and no `allow-passthrough`,

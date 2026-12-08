@@ -17,7 +17,6 @@ background-blur = false
 custom-shader = shaders/space.glsl
 custom-shader = shaders/cursor_blaze.glsl
 custom-shader-animation = true
-keybind = global:ctrl+grave_accent=toggle_quick_terminal
 quick-terminal-position = top
 quick-terminal-animation-duration = 0
 theme = Catppuccin Mocha

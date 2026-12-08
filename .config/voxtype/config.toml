@@ -260,7 +260,7 @@ min_speech_duration_ms = 100
 # shipped. The QML path is therefore set by VOXTYPE_OSD_QML_PATH in the
 # 30-osd.conf systemd drop-in that install.sh generates, not by plugin_path.
 frontend = "quickshell"
-enabled = true
+enabled = false
 style = "default"
 layout = "compact"
 position = "bottom-center"

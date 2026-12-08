@@ -50,10 +50,6 @@ alias pwdy="pwd | wl-copy" # for wayland
 
 alias fs='yazi'
 
-## tmux
-alias t='tmux'
-alias ta='tmux attach'
-
 # imagemagick
 alias ap21p='magick *.png output.pdf'  # all png to pdf
 alias aj21p='magick *.jpg output.pdf'  # all jpg to pdf
@@ -69,3 +65,6 @@ if command -v mp >/dev/null 2>&1; then
     mp ingest && mp export && python3 ~/.local/share/mempalace/build-mem-index.py
   }
 fi
+
+# terraform
+alias tf='terraform'
